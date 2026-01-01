@@ -3,34 +3,32 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
 
-    # Declare launch argument
     map_file_arg = DeclareLaunchArgument(
         'map_file',
         default_value='warehouse_map_sim.yaml',
         description='Map YAML file name'
     )
 
-    # Get launch configuration
     map_file = LaunchConfiguration('map_file')
 
-    # Build full path
-    map_file_path = os.path.join(
+    
+    map_file_path = PathJoinSubstitution([
         get_package_share_directory('map_server'),
         'config',
         map_file
-    )
+    ])
 
     rviz_config = os.path.join(
-    get_package_share_directory('cartographer_slam'),
-    'rviz',
-    'map_display.rviz'
-)
+        get_package_share_directory('map_server'),
+        'rviz',
+        'map_display.rviz'
+    )
 
     return LaunchDescription([
         map_file_arg,
@@ -67,3 +65,4 @@ def generate_launch_description():
             ]
         )
     ])
+
