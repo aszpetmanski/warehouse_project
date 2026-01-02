@@ -10,7 +10,7 @@ behavior_server:
       plugin: "nav2_behaviors/BackUp"
     wait:
       plugin: "nav2_behaviors/Wait"
-    local_frame: odom #TU
+    local_frame: robot_odom #TU
     global_frame: map #TU
     robot_base_frame: robot_base_footprint # I TU
     transform_timeout: 0.1

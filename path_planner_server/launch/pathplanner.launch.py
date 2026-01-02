@@ -42,7 +42,7 @@ def generate_launch_description():
 
     # cmd_vel remap depends ONLY on use_sim_time
     SIM_CMD_VEL_TOPIC = '/diffbot_base_controller/cmd_vel_unstamped'
-    REAL_CMD_VEL_TOPIC = '/REAL_CMD_VEL_TOPIC_TODO'
+    REAL_CMD_VEL_TOPIC = '/cmd_vel'
 
     cmd_vel_target = PythonExpression([
         "'", SIM_CMD_VEL_TOPIC, "' if ", is_sim, " else '", REAL_CMD_VEL_TOPIC, "'"
