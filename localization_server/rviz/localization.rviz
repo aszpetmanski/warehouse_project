@@ -6,10 +6,9 @@ Panels:
       Expanded:
         - /Global Options1
         - /Status1
-        - /RobotModel1
         - /RobotModel1/Description Topic1
         - /LaserScan1/Topic1
-        - /PoseWithCovariance1
+        - /ParticleCloud1
         - /ParticleCloud1/Topic1
       Splitter Ratio: 0.5
     Tree Height: 548
